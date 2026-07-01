@@ -118,7 +118,7 @@ jobs:
         env:
           PGPASSWORD: test_pass
         run: |
-          psql -h localhost -U test_user -d meva_test -f backend/src/db/init.sql
+          psql -h localhost -U test_user -d meva_test -f backend/src/db/01_init.sql
 
       - name: Run tests
         working-directory: backend
