@@ -1,6 +1,10 @@
 node_modules/
-.env
 dist/
-backups/
+.env
 *.log
+__pycache__/
+*.pyc
 .DS_Store
+/data/
+meva_pg_data/
+meva_datasets/

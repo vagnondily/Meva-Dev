@@ -1,0 +1,168 @@
+/* design-tokens.css
+ * Système de design unique pour MEVA AI — à importer une fois dans
+ * l'app (index.css ou App.jsx) et à réutiliser partout via ces
+ * variables CSS, pour que chaque page (Dashboard, Data Explorer,
+ * Analytics, AI Insights, Report Generator...) ait le même langage
+ * visuel que le canvas de rédaction et Formation MEVA.
+ */
+
+:root {
+  /* --- Couleurs de marque --- */
+  --meva-teal: #14b8a6;
+  --meva-teal-soft: rgba(20, 184, 166, 0.08);
+  --meva-teal-border: rgba(20, 184, 166, 0.35);
+
+  /* --- Fond & surfaces --- */
+  --meva-bg: #f4f6f8;              /* fond général de l'app */
+  --meva-surface: #ffffff;          /* cards, panneaux */
+  --meva-sidebar: #0f1729;          /* sidebar / colonne sombre */
+  --meva-sidebar-hover: rgba(255, 255, 255, 0.06);
+  --meva-sidebar-border: rgba(255, 255, 255, 0.08);
+
+  /* --- Texte --- */
+  --meva-text-primary: #0f1729;
+  --meva-text-secondary: #64748b;
+  --meva-text-muted: #94a3b8;
+  --meva-text-on-dark: #e2e8f0;
+  --meva-text-on-dark-muted: #8b95a7;
+
+  /* --- Bordures --- */
+  --meva-border: #e2e8f0;
+  --meva-border-dashed: #cbd5e1;
+
+  /* --- États sémantiques --- */
+  --meva-success: #14b8a6;
+  --meva-warning: #f59e0b;
+  --meva-danger: #ef4444;
+  --meva-info: #6366f1;
+
+  /* --- Catégories (utilisées dans Formation MEVA, à réutiliser
+     partout où une taxonomie visuelle est nécessaire) --- */
+  --meva-cat-methodology: #14b8a6;
+  --meva-cat-spss: #6366f1;
+  --meva-cat-templates: #f59e0b;
+  --meva-cat-standards: #ec4899;
+
+  /* --- Typographie --- */
+  --meva-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --meva-text-xs: 11.5px;
+  --meva-text-sm: 12.5px;
+  --meva-text-base: 13.5px;
+  --meva-text-md: 15px;
+  --meva-text-lg: 18px;
+  --meva-text-xl: 22px;
+
+  /* --- Espacement (échelle 4px) --- */
+  --meva-space-1: 4px;
+  --meva-space-2: 8px;
+  --meva-space-3: 12px;
+  --meva-space-4: 16px;
+  --meva-space-5: 20px;
+  --meva-space-6: 24px;
+  --meva-space-8: 32px;
+
+  /* --- Rayons --- */
+  --meva-radius-sm: 6px;
+  --meva-radius-md: 8px;
+  --meva-radius-lg: 10px;
+  --meva-radius-xl: 12px;
+
+  /* --- Ombres (usage rare, l'épure vient de l'espace blanc et des
+     bordures fines, pas des ombres) --- */
+  --meva-shadow-sm: 0 1px 2px rgba(15, 23, 41, 0.04);
+  --meva-shadow-md: 0 8px 24px rgba(15, 23, 41, 0.08);
+  --meva-shadow-modal: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================================
+   RÈGLES D'ÉPURE — à respecter sur chaque page pour garder la
+   cohérence observée sur le Dashboard, ReportCanvas et
+   KnowledgeTraining :
+   ============================================================
+   1. Une seule couleur d'accent (teal) — jamais deux accents vifs
+      sur le même écran. Le reste est en gris (texte) et blanc (fond).
+   2. Sidebar toujours en --meva-sidebar, jamais de dégradé ni de motif.
+   3. Cards : fond blanc, bordure 1px --meva-border, PAS d'ombre
+      portée par défaut (--meva-shadow-sm seulement au survol si interactif).
+   4. Un seul niveau de gras fort (700) réservé aux titres de page /
+      chiffres clés. Le reste du texte est en 500-600 maximum.
+   5. Les tailles de police restent dans l'échelle ci-dessus — ne pas
+      improviser une taille hors échelle.
+   6. Les icônes (lucide-react) sont toujours à 13-16px, jamais plus
+      grandes sauf logo.
+   7. Les états (chargement, succès, erreur) utilisent systématiquement
+      Loader2 (spin), CheckCircle2, AlertCircle — pas d'autres motifs.
+   ============================================================ */
+
+/* --- Primitives réutilisables --- */
+
+.meva-card {
+  background: var(--meva-surface);
+  border: 1px solid var(--meva-border);
+  border-radius: var(--meva-radius-lg);
+  padding: var(--meva-space-4);
+}
+
+.meva-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--meva-teal);
+  color: var(--meva-sidebar);
+  border: none;
+  border-radius: var(--meva-radius-md);
+  padding: 7px 12px;
+  font-size: var(--meva-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--meva-font);
+}
+
+.meva-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: var(--meva-text-secondary);
+  border: 1px solid var(--meva-border);
+  border-radius: var(--meva-radius-md);
+  padding: 7px 12px;
+  font-size: var(--meva-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--meva-font);
+}
+
+.meva-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--meva-text-xs);
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.meva-input {
+  font-family: var(--meva-font);
+  font-size: var(--meva-text-base);
+  color: var(--meva-text-primary);
+  border: 1px solid var(--meva-border);
+  border-radius: var(--meva-radius-md);
+  padding: 8px 10px;
+  outline: none;
+  background: var(--meva-surface);
+}
+.meva-input:focus {
+  border-color: var(--meva-teal);
+  box-shadow: 0 0 0 3px var(--meva-teal-soft);
+}
+
+.meva-spin {
+  animation: meva-spin-anim 1s linear infinite;
+}
+@keyframes meva-spin-anim {
+  to {
+    transform: rotate(360deg);
+  }
+}
