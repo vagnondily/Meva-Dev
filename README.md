@@ -1,4 +1,4 @@
-# MEVA AI — Assistant analyste virtuel M&E (WFP Madagascar)
+# MEVA AI — Assistant analyste virtuel 
 
 Assistant IA local (Ollama + `meva-qwen` / `meva-embed`) pour la
 rédaction de rapports, l'analyse statistique avancée (SPSS, Stata,
@@ -63,7 +63,7 @@ Créer le compte superuser initial :
 ```bash
 curl -X POST http://localhost:4000/api/auth/bootstrap-superuser \
   -H "Content-Type: application/json" \
-  -d '{"name":"Vagno","email":"vagno@wfp.org","password":"change_me"}'
+  -d '{"name":"Vagno","email":"vagno@Org.org","password":"change_me"}'
 ```
 
 Cette route se désactive d'elle-même une fois qu'un superuser existe.
@@ -91,7 +91,7 @@ Cette route se désactive d'elle-même une fois qu'un superuser existe.
 - `/api/dataset-tables/:tableId/analyze` : renvoie un résultat encore
   statique — le vrai calcul (DuckDB sur les fichiers Parquet, ou appel
   au microservice Python) reste à implémenter
-- Export du rapport en DOCX WFP (actuellement export Markdown brut)
+- Export du rapport en DOCX Org (actuellement export Markdown brut)
 - Flux d'invitation par email (le mot de passe temporaire est affiché
   une fois à l'écran plutôt qu'envoyé par SMTP)
 - Sélecteur de projet dans l'UI (un projet par défaut est auto-créé au
